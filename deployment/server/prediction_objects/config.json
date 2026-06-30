@@ -1,0 +1,114 @@
+{
+    "pipeline": {
+        "file": "pipeline.joblib",
+        "description": "Data Preparation Pipeline",
+        "steps": [
+            {
+                "step_order": 1,
+                "name": "Feature Selection",
+                "technique": "FeatureSelection (custom)",
+                "description": "Removes redundant features and data leakage."
+            },
+            {
+                "step_order": 2,
+                "name": "Encoding",
+                "technique": "CustomEncoding (custom)",
+                "description": "Applies custom encoding, converting all types of variables to numeric. It uses external datasets to perform Feature Engineering on some symbolic variables."
+            },
+            {
+                "step_order": 3,
+                "name": "Missing Value Imputation",
+                "technique": "sklearn.impute.SimpleImputer",
+                "description": "Replace missing values with a constant."
+            },
+            {
+                "step_order": 4,
+                "name": "Scaling",
+                "technique": "sklearn.preprocessing.MinMaxScaler",
+                "description": "Scales all features to the range [0, 1]."
+            },
+            {
+                "step_order": 5,
+                "name": "PCA",
+                "technique": "sklearn.decomposition.PCA",
+                "description": "Performs feature extraction to reduce the dimensionality of the data."
+            }
+        ]
+    },
+    "models": [
+        {
+            "id": "nb",
+            "name": "Naive Bayes",
+            "file": "models/nb.joblib",
+            "is_default": false,
+            "hyperparameters": {
+                "estimator": "BernoulliNB"
+            }
+        },
+        {
+            "id": "lr",
+            "name": "Logistic Regression",
+            "file": "models/lr.joblib",
+            "is_default": false,
+            "hyperparameters": {
+                "penalty": "l1",
+                "max_iter": 2
+            }
+        },
+        {
+            "id": "knn",
+            "name": "K-Nearest Neighbors",
+            "file": "models/knn.joblib",
+            "is_default": false,
+            "hyperparameters": {
+                "n_neighbors": 13,
+                "metric": "manhattan"
+            }
+        },
+        {
+            "id": "dt",
+            "name": "Decision Tree",
+            "file": "models/dt.joblib",
+            "is_default": false,
+            "hyperparameters": {
+                "max_depth": 22,
+                "criterion": "entropy"
+            }
+        },
+        {
+            "id": "mlp",
+            "name": "Multi-layer Perceptron",
+            "file": "models/mlp.joblib",
+            "is_default": false,
+            "hyperparameters": {
+                "learning_rate": "adaptive",
+                "learning_rate_init": 0.1,
+                "max_iter": 3000,
+                "activation": "logistic",
+                "solver": "sgd"
+            }
+        },
+        {
+            "id": "rf",
+            "name": "Random Forest",
+            "file": "models/rf.joblib",
+            "is_default": false,
+            "hyperparameters": {
+                "n_estimators": 500,
+                "max_depth": 15,
+                "max_features": 0.7
+            }
+        },
+        {
+            "id": "gb",
+            "name": "Gradient Boosting",
+            "file": "models/gb.joblib",
+            "is_default": true,
+            "hyperparameters": {
+                "n_estimators": 750,
+                "max_depth": 7,
+                "learning_rate": 0.3
+            }
+        }
+    ]
+}
