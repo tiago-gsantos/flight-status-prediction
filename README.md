@@ -6,7 +6,9 @@
 
 This repository showcases the final project for the Data Science course at Instituto Superior Técnico (IST).
 
-The objective of this project was to perform a full iteration of the **KDD (Knowledge Discovery in Databases) process** and deploy a **full-stack web application** that uses **machine learning models to predict flight statuses**. While the original academic project covered two separate datasets, this repository focuses exclusively on the **Flight Status Prediction** pipeline. Comprehensive theoretical profiling, model evaluation conclusions, and all plots from our group project can be found in the accompanying [Final Report](docs/report.pdf) (includes both datasets).
+The objective of this project was to perform a full iteration of the **KDD (Knowledge Discovery in Databases) process** and deploy a **full-stack web application** that uses **machine learning models to predict flight statuses**.
+
+While the original academic project covered two separate datasets, this repository focuses exclusively on the **Flight Status Prediction** pipeline. Comprehensive theoretical profiling, model evaluation conclusions, and all plots from our group project can be found in the accompanying [Final Report](docs/report.pdf) (includes both datasets).
 
 
 ## Repository Structure
